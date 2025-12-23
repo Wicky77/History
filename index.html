@@ -1,0 +1,303 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>История развития средств связи</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      margin: 2rem 0 1.5rem;
+      max-width: 800px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: normal;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    .start-btn {
+      background: #ff6b35;
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 2rem 0 3rem;
+      transition: background 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .start-btn:hover {
+      background: #e55a2b;
+    }
+
+    .timeline-container {
+      width: 100%;
+      max-width: 800px;
+      position: relative;
+      padding: 20px 0;
+      display: none; /* Скрыт по умолчанию */
+    }
+
+    .timeline {
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #ff6b35;
+      left: 50%;
+      margin-left: -2px;
+    }
+
+    .event {
+      position: relative;
+      margin-bottom: 60px;
+      width: calc(50% - 60px);
+      opacity: 0;
+      transform: translateX(-100px);
+      transition: all 0.6s ease-out;
+    }
+
+    .event.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .event:nth-child(odd) {
+      left: 0;
+      text-align: right;
+    }
+
+    .event:nth-child(even) {
+      left: calc(50% + 60px);
+    }
+
+    .event::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ff6b35;
+      top: 5px;
+      z-index: 1;
+    }
+
+    .event:nth-child(odd)::before {
+      right: -50px;
+    }
+
+    .event:nth-child(even)::before {
+      left: -50px;
+    }
+
+    .event-content {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .event-content:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    .event-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #ff6b35;
+    }
+
+    .event-year {
+      font-size: 1.1rem;
+      margin-right: 10px;
+      font-weight: bold;
+    }
+
+    .card {
+      display: none;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 20px;
+      margin-top: 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .card img {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .card p {
+      margin-top: 10px;
+      text-align: justify;
+    }
+
+    footer {
+      margin-top: 4rem;
+      text-align: center;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      padding: 20px 0;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      width: 100%;
+    }
+
+Эмилия, [23.12.2025 23:49]
+@media (max-width: 768px) {
+      .event {
+        width: 100%;
+        left: 0 !important;
+        text-align: center;
+      }
+      .event:nth-child(even) {
+        left: 0 !important;
+      }
+      .event::before {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .timeline::before {
+        left: 50%;
+        margin-left: -2px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>История развития средств связи</h1>
+    <h2>От первых телеграфов до космических спутников — история средств связи, которые преодолевали расстояния</h2>
+    <button class="start-btn">Начать путешествие</button>
+  </header>
+
+  <div class="timeline-container">
+    <div class="timeline">
+
+      <!-- Событие 1 -->
+      <div class="event" data-year="1832">
+        <div class="event-content">
+          <span class="event-year">1832</span>
+          <span class="event-title">Телеграф Шиллинга</span>
+        </div>
+        <div class="card">
+          <img src="f1.jpg" alt="Телеграф Шиллинга">
+          <p>Один из первых в мире электромагнитных телеграфов, который заложил основу для развития быстрой проводной связи в России в XIX веке и ознаменовал переход к мгновенной электрической связи.</p>
+        </div>
+      </div>
+
+      <!-- Событие 2 -->
+      <div class="event" data-year="1957">
+        <div class="event-content">
+          <span class="event-year">1957</span>
+          <span class="event-title">Полевой телефон ТА-57</span>
+        </div>
+        <div class="card">
+          <img src="f2.jpg" alt="Телефон ТА-57">
+          <p>Образец надежной и неприхотливой аппаратуры военной связи, который десятилетиями обеспечивал управление войсками в сложных полевых условиях.</p>
+        </div>
+      </div>
+
+      <!-- Событие 3 -->
+      <div class="event" data-year="1965">
+        <div class="event-content">
+          <span class="event-year">1965</span>
+          <span class="event-title">Спутник «Молния-1»</span>
+        </div>
+        <div class="card">
+          <img src="f3.jpg" alt="Спутник Молния-1">
+          <p>Первый советский спутник связи, открывший эпоху космической ретрансляции. Он обеспечил надежное покрытие на огромных расстояниях, включая отдаленные регионы страны, и стал символом технологического прорыва.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    Проект выполнен:<br>
+    Пименова В. Ю.<br>
+    Салимова Э. С.<br>
+    Валеева М. И.
+  </footer>
+
+  <script>
+    document.querySelector('.start-btn').addEventListener('click', function() {
+      const container = document.querySelector('.timeline-container');
+      container.style.display = 'block';
+
+      // Анимация появления событий
+      setTimeout(() => {
+        const events = document.querySelectorAll('.event');
+        events.forEach((event, index) => {
+          setTimeout(() => {
+            event.classList.add('show');
+          }, index * 200);
+        });
+      }, 300);
+
+      // Открытие карточек при клике
+      document.querySelectorAll('.event-content').forEach(item => {
+        item.addEventListener('click', function() {
+          const card = this.nextElementSibling;
+          const allCards = document.querySelectorAll('.card');
+          allCards.forEach(c => {
+            if (c !== card) c.style.display = 'none';
+          });
+          card.style.display = card.style.display === 'block' ? 'none' : 'block';
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
